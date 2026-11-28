@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeOps AI — Personal Administration Assistant</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   Apple-Design System — LifeOps AI
+   Fluid, translucent, spring-animated interface inspired by WWDC
+   guidelines: system fonts, optical sizing, translucent materials,
+   spatial consistency, rubber-banding, responsive on pointer-down.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* SF-style colour tokens */
+  --bg: #f5f2ea;
+  --surface: rgba(255,255,255,0.82);
+  --surface-solid: #ffffff;
+  --surface-hover: rgba(255,255,255,0.96);
+  --border: rgba(23,54,93,0.10);
+  --border-strong: rgba(23,54,93,0.22);
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-tertiary: #8c98a8;
+  --accent: #17365d;
+  --accent-hover: #224a78;
+  --accent-light: rgba(23,54,93,0.09);
+  --highlight: #c7a34b;
+  --hover-overlay: rgba(0,0,0,0.04);
+  --hover-overlay-strong: rgba(0,0,0,0.08);
+  --scrollbar-thumb: rgba(0,0,0,0.12);
+  --scrollbar-hover: rgba(0,0,0,0.22);
+  --red: #ff3b30;
+  --orange: #ff9500;
+  --green: #34c759;
+  --blue: #007aff;
+  --indigo: #5856d6;
+  --purple: #af52de;
+  --teal: #5ac8fa;
+  --yellow: #ffcc00;
+  --distribution-pending: #d97706;
+  --distribution-progress: #2563eb;
+  --distribution-complete: #059669;
+  --distribution-overdue: #dc2626;
+
+  /* Translucent material */
+  --material-bg: rgba(255,255,255,0.72);
+  --material-blur: saturate(180%) blur(20px);
+
+  /* Spacing scale */
+  --sp-xs: 4px;
+  --sp-sm: 8px;
+  --sp-md: 16px;
+  --sp-lg: 24px;
+  --sp-xl: 32px;
+  --sp-2xl: 48px;
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 28px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.08), 0 2px 10px rgba(0,0,0,0.04);
+  --shadow-xl: 0 20px 60px rgba(0,0,0,0.10), 0 4px 16px rgba(0,0,0,0.06);
+
+  /* Transitions — critically damped spring feel via cubic-bezier */
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 0.2s;
+  --duration-normal: 0.35s;
+  --duration-slow: 0.5s;
+}
+
+:root[data-theme="ocean"] {
+  --bg: #eff7f8;
+  --surface: rgba(255,255,255,0.84);
+  --surface-solid: #ffffff;
+  --surface-hover: #ffffff;
+  --border: rgba(8,126,139,0.12);
+  --border-strong: rgba(8,126,139,0.24);
+  --text-primary: #15343a;
+  --text-secondary: #547278;
+  --text-tertiary: #82989c;
+  --accent: #087e8b;
+  --accent-hover: #066873;
+  --accent-light: rgba(8,126,139,0.10);
+  --highlight: #59b8c2;
+  --hover-overlay: rgba(0,0,0,0.04);
+  --hover-overlay-strong: rgba(0,0,0,0.08);
+  --scrollbar-thumb: rgba(0,0,0,0.12);
+  --scrollbar-hover: rgba(0,0,0,0.22);
+  --material-bg: rgba(225,240,241,0.82);
+}
+
+:root[data-theme="forest"] {
+  --bg: #f2f6f0;
+  --surface: rgba(255,255,255,0.84);
+  --surface-solid: #ffffff;
+  --surface-hover: #ffffff;
+  --border: rgba(56,115,79,0.12);
+  --border-strong: rgba(56,115,79,0.24);
+  --text-primary: #26372b;
+  --text-secondary: #617365;
+  --text-tertiary: #87958a;
+  --accent: #38734f;
+  --accent-hover: #2d5d40;
+  --accent-light: rgba(56,115,79,0.10);
+  --highlight: #a3b18a;
+  --hover-overlay: rgba(0,0,0,0.04);
+  --hover-overlay-strong: rgba(0,0,0,0.08);
+  --scrollbar-thumb: rgba(0,0,0,0.12);
+  --scrollbar-hover: rgba(0,0,0,0.22);
+  --material-bg: rgba(231,238,227,0.82);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111827;
+  --surface: rgba(31,41,55,0.90);
+  --surface-solid: #1f2937;
+  --surface-hover: #273449;
+  --border: rgba(243,244,246,0.10);
+  --border-strong: rgba(243,244,246,0.20);
+  --text-primary: #f3f4f6;
+  --text-secondary: #b3bdcc;
+  --text-tertiary: #8995a8;
+  --accent: #8db8ff;
+  --accent-hover: #b1ceff;
+  --accent-light: rgba(141,184,255,0.14);
+  --highlight: #d5ae5b;
+  --hover-overlay: rgba(255,255,255,0.08);
+  --hover-overlay-strong: rgba(255,255,255,0.13);
+  --scrollbar-thumb: rgba(255,255,255,0.18);
+  --scrollbar-hover: rgba(255,255,255,0.30);
+  --material-bg: rgba(17,24,39,0.84);
+  --red: #ff6b6b;
+  --orange: #ffbd69;
+  --green: #63d995;
+  --distribution-pending: #ffbd69;
+  --distribution-progress: #8db8ff;
+  --distribution-complete: #63d995;
+  --distribution-overdue: #ff6b6b;
+}
+
+:root[data-theme="black-white"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: rgba(17,17,17,0.94);
+  --surface-solid: #111111;
+  --surface-hover: #222222;
+  --border: rgba(255,255,255,0.14);
+  --border-strong: rgba(255,255,255,0.28);
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-tertiary: #aaaaaa;
+  --accent: #ffffff;
+  --accent-hover: #e5e5e5;
+  --accent-light: rgba(255,255,255,0.12);
+  --highlight: #ffffff;
+  --hover-overlay: rgba(255,255,255,0.08);
+  --hover-overlay-strong: rgba(255,255,255,0.14);
+  --scrollbar-thumb: rgba(255,255,255,0.24);
+  --scrollbar-hover: rgba(255,255,255,0.38);
+  --material-bg: rgba(17,17,17,0.90);
+  --red: #dddddd;
+  --orange: #bbbbbb;
+  --green: #eeeeee;
+  --distribution-pending: #aaaaaa;
+  --distribution-progress: #777777;
+  --distribution-complete: #ffffff;
+  --distribution-overdue: #dddddd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01s;
+    --duration-normal: 0.01s;
+    --duration-slow: 0.01s;
+  }
+}
+
+/* ── Reset & Typography ─────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font: 100%/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+        "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  color: var(--text-primary);
+  background: var(--bg);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+h1,h2,h3,h4 { font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
+h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.1rem; }
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 100px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* ── Layout Shell ───────────────────────────────────────────────── */
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  height: 100vh;
+  background: var(--material-bg);
+  backdrop-filter: var(--material-blur);
+  -webkit-backdrop-filter: var(--material-blur);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-lg) var(--sp-md);
+  z-index: 10;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  margin-bottom: var(--sp-xl);
+  padding: var(--sp-xs) 0;
+}
+.sidebar-brand .icon { font-size: 1.75rem; }
+.sidebar-brand .name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+.sidebar-brand .sub {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: -2px;
+}
+
+/* Nav items */
+.nav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              transform 0.1s ease-out;
+}
+.nav-item:active { transform: scale(0.97); }
+.nav-item:hover { background: var(--hover-overlay); color: var(--text-primary); }
+.nav-item.active {
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 600;
+}
+.nav-item .emoji { font-size: 1.1rem; width: 24px; text-align: center; }
+
+.sidebar-footer {
+  padding-top: var(--sp-md);
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+.sidebar-footer .meta {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+}
+.sidebar-footer .status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: var(--sp-xs);
+}
+.status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  display: inline-block;
+}
+.status-dot.online { background: var(--green); }
+.status-dot.offline { background: var(--orange); }
+
+/* Main Content */
+.main {
+  flex: 1;
+  height: 100vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.page {
+  display: none;
+  padding: var(--sp-2xl) var(--sp-xl);
+  max-width: 1100px;
+  margin: 0 auto;
+  animation: pageIn var(--duration-normal) var(--ease-out);
+}
+.page.active { display: block; }
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+  margin-bottom: var(--sp-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  border-bottom: 2px solid var(--highlight);
+  padding-bottom: var(--sp-sm);
+}
+.page-title .emoji { font-size: 1.5rem; }
+.page-desc {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  margin-bottom: var(--sp-xl);
+}
+
+/* ── Cards ──────────────────────────────────────────────────────── */
+
+.card {
+  background: var(--surface);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.distribution-summary {
+  display: grid;
+  gap: var(--sp-md);
+}
+.distribution-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+.distribution-total {
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.distribution-rows {
+  display: grid;
+  gap: var(--sp-md);
+  margin-top: var(--sp-md);
+}
+.distribution-row {
+  display: grid;
+  gap: 6px;
+}
+.distribution-row-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+}
+.distribution-track {
+  display: flex;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg);
+}
+.distribution-segment {
+  border-radius: 999px;
+  transition: width 0.5s var(--ease-out);
+}
+.distribution-segment.pending, .distribution-dot.pending { background: var(--distribution-pending); }
+.distribution-segment.progress, .distribution-dot.progress { background: var(--distribution-progress); }
+.distribution-segment.complete, .distribution-dot.complete { background: var(--distribution-complete); }
+.distribution-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.distribution-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+.distribution-row-value {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--text-primary);
+}
+.distribution-row-value strong { font-size: 0.9rem; }
+.distribution-row-value span { color: var(--text-tertiary); font-size: 0.75rem; }
+.distribution-overdue {
+  padding-top: var(--sp-sm);
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+}
+.distribution-overdue.active { color: var(--distribution-overdue); font-weight: 600; }
+
+/* ── Metric Cards ──────────────────────────────────────────────── */
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-xl);
+}
+.metric-card {
+  background: var(--surface);
+  backdrop-filter: saturate(140%) blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-lg) var(--sp-md);
+  text-align: center;
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+.metric-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.metric-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  margin-bottom: var(--sp-xs);
+}
+.metric-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: var(--sp-xs);
+}
+.metric-sub {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: var(--r-2xl);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease-out,
+              background var(--duration-fast) var(--ease-out),
+              opacity var(--duration-fast) var(--ease-out);
+}
+.btn:active { transform: scale(0.96); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:disabled:active { transform: none; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-secondary {
+  background: var(--hover-overlay);
+  color: var(--text-primary);
+}
+.btn-secondary:hover { background: var(--hover-overlay-strong); }
+
+.btn-danger {
+  background: var(--red);
+  color: #fff;
+}
+.btn-danger:hover { background: #e0332b; }
+
+.btn-sm { padding: 5px 12px; font-size: 0.78rem; }
+.btn-xs { padding: 3px 8px; font-size: 0.72rem; border-radius: var(--r-sm); }
+
+/* ── Inputs / Forms ─────────────────────────────────────────────── */
+
+.input, .select, .textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  font-size: 0.88rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-solid);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+.textarea { resize: vertical; min-height: 60px; }
+
+.form-group { margin-bottom: var(--sp-md); }
+.form-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--sp-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-md);
+}
+
+/* ── Badges & Pills ─────────────────────────────────────────────── */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.badge-pending  { background: #fff3cd; color: #856404; }
+.badge-progress { background: #cce5ff; color: #004085; }
+.badge-complete { background: #d4edda; color: #155724; }
+.badge-overdue  { background: #f8d7da; color: #721c24; }
+.badge-high     { background: #fee2e2; color: #991b1b; }
+.badge-medium   { background: #fef3c7; color: #92400e; }
+.badge-low      { background: #d1fae5; color: #065f46; }
+.badge-urgent   { background: #fce7f3; color: #9d174d; }
+.badge-indexed  { background: #dbeafe; color: #1e40af; }
+
+/* ── Chat Interface ─────────────────────────────────────────────── */
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 160px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+
+.chat-bubble {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: var(--r-lg);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  word-wrap: break-word;
+  animation: bubbleIn var(--duration-normal) var(--ease-spring);
+}
+
+@keyframes bubbleIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #fff;
+  border-bottom-right-radius: var(--sp-xs);
+}
+
+.chat-bubble.assistant {
+  align-self: flex-start;
+  background: rgba(0,0,0,0.04);
+  color: var(--text-primary);
+  border-bottom-left-radius: var(--sp-xs);
+}
+.chat-bubble.assistant .steps {
+  margin-top: var(--sp-sm);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chat-bubble.assistant .step-pill {
+  background: rgba(0,113,227,0.08);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-weight: 500;
+}
+
+.chat-typing {
+  align-self: flex-start;
+  display: flex;
+  gap: 4px;
+  padding: 14px 18px;
+  background: rgba(0,0,0,0.04);
+  border-radius: var(--r-lg);
+  border-bottom-left-radius: var(--sp-xs);
+}
+.chat-typing span {
+  width: 7px; height: 7px;
+  background: var(--text-tertiary);
+  border-radius: 50%;
+  animation: typingDot 1.4s infinite ease-in-out;
+}
+.chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingDot {
+  0%,80%,100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: var(--sp-sm);
+  padding: var(--sp-md);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.chat-input-bar .input {
+  flex: 1;
+  border-radius: var(--r-2xl);
+  padding: 10px 18px;
+}
+.chat-input-bar .btn {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.1rem;
+}
+
+/* ── Task List ──────────────────────────────────────────────────── */
+
+.task-list { display: flex; flex-direction: column; gap: var(--sp-sm); }
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  padding: 14px var(--sp-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+.task-item:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+
+.task-info { flex: 1; min-width: 0; }
+.task-title { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); }
+.task-meta { font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px; display: flex; gap: var(--sp-sm); flex-wrap: wrap; align-items: center; }
+.task-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+/* ── Documents ──────────────────────────────────────────────────── */
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--sp-md);
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+.doc-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.doc-icon { font-size: 2rem; }
+.doc-name { font-weight: 600; font-size: 0.9rem; word-break: break-word; }
+.doc-info { font-size: 0.75rem; color: var(--text-secondary); }
+
+/* ── Planner ────────────────────────────────────────────────────── */
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-md);
+}
+
+.day-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-md);
+  min-height: 100px;
+}
+.day-label {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--accent);
+  margin-bottom: var(--sp-sm);
+  padding-bottom: var(--sp-xs);
+  border-bottom: 1px solid var(--border);
+}
+.day-task {
+  font-size: 0.8rem;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+.day-task:last-child { border-bottom: none; }
+.day-empty { font-size: 0.78rem; color: var(--text-tertiary); font-style: italic; }
+
+/* ── Reports ────────────────────────────────────────────────────── */
+
+.report-list { display: flex; flex-direction: column; gap: var(--sp-sm); }
+.report-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--sp-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.report-name { font-weight: 600; font-size: 0.88rem; }
+.report-info { font-size: 0.75rem; color: var(--text-secondary); }
+
+/* ── Settings ───────────────────────────────────────────────────── */
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-lg);
+}
+
+@media (max-width: 700px) {
+  .settings-grid, .form-row { grid-template-columns: 1fr; }
+}
+
+/* ── Modal / Overlay ────────────────────────────────────────────── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+.modal-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background: var(--surface-solid);
+  border-radius: var(--r-xl);
+  padding: var(--sp-xl);
+  min-width: 380px;
+  max-width: 500px;
+  width: 90vw;
+  box-shadow: var(--shadow-xl);
+  transform: scale(0.95) translateY(10px);
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+.modal-overlay.visible .modal {
+  transform: scale(1) translateY(0);
+}
+
+.modal h3 { margin-bottom: var(--sp-md); }
+
+/* ── Empty State ────────────────────────────────────────────────── */
+
+.empty-state {
+  text-align: center;
+  padding: var(--sp-2xl);
+  color: var(--text-tertiary);
+}
+.empty-state .emoji { font-size: 2.5rem; margin-bottom: var(--sp-md); }
+.empty-state p { font-size: 0.88rem; }
+
+/* ── Toast Notifications ────────────────────────────────────────── */
+
+.toast-container {
+  position: fixed;
+  top: var(--sp-lg);
+  right: var(--sp-lg);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+.toast {
+  padding: 12px 20px;
+  border-radius: var(--r-md);
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  animation: toastIn var(--duration-normal) var(--ease-spring),
+             toastOut var(--duration-normal) var(--ease-out) 2.8s forwards;
+  pointer-events: none;
+}
+.toast-success { background: var(--green); color: #fff; }
+.toast-error   { background: var(--red); color: #fff; }
+.toast-info    { background: var(--accent); color: #fff; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(30px) scale(0.95); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(30px); }
+}
+
+/* ── Overdue Banner ─────────────────────────────────────────────── */
+
+.overdue-banner {
+  background: linear-gradient(135deg, #fff1f0, #ffe4e6);
+  border: 1px solid rgba(255,59,48,0.2);
+  border-radius: var(--r-lg);
+  padding: var(--sp-md) var(--sp-lg);
+  margin-bottom: var(--sp-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #991b1b;
+}
+
+/* ── Loading Shimmer ────────────────────────────────────────────── */
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--r-sm);
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ── Two‐Column Dashboard ──────────────────────────────────────── */
+
+.dash-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-lg);
+  margin-bottom: var(--sp-lg);
+}
+@media (max-width: 700px) { .dash-two-col { grid-template-columns: 1fr; } }
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: var(--sp-md);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+
+/* ── Upload Drop Zone ───────────────────────────────────────────── */
+
+.drop-zone {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  padding: var(--sp-xl);
+  text-align: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              background var(--duration-fast) var(--ease-out);
+  margin-bottom: var(--sp-lg);
+}
+.drop-zone:hover, .drop-zone.dragover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.drop-zone .icon { font-size: 2rem; margin-bottom: var(--sp-sm); }
+.drop-zone p { font-size: 0.85rem; }
+
+/* ── Markdown in chat ───────────────────────────────────────────── */
+
+.chat-bubble.assistant strong { font-weight: 700; }
+.chat-bubble.assistant code {
+  background: rgba(0,0,0,0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.82em;
+  font-family: "SF Mono", "Menlo", "Monaco", monospace;
+}
+.chat-bubble.assistant ul,
+.chat-bubble.assistant ol {
+  margin: 6px 0 6px 16px;
+  font-size: 0.88rem;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .page { padding: var(--sp-lg) var(--sp-md); }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .chat-container { height: calc(100vh - 100px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ═══════ SIDEBAR ═══════ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="icon">🎓</span>
+    <div>
+      <div class="name">LifeOps AI</div>
+      <div class="sub">Administration Assistant</div>
+    </div>
+  </div>
+
+  <ul class="nav-list" id="navList">
+    <li class="nav-item active" data-page="dashboard"><span class="emoji">📊</span>Dashboard</li>
+    <li class="nav-item" data-page="assistant"><span class="emoji">💬</span>AI Assistant</li>
+    <li class="nav-item" data-page="documents"><span class="emoji">📁</span>My Documents</li>
+    <li class="nav-item" data-page="tasks"><span class="emoji">📋</span>My Tasks</li>
+    <li class="nav-item" data-page="planner"><span class="emoji">📅</span>Weekly Planner</li>
+    <li class="nav-item" data-page="reports"><span class="emoji">📑</span>Reports</li>
+    <li class="nav-item" data-page="settings"><span class="emoji">⚙️</span>Settings</li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <div class="status">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Checking…</span>
+    </div>
+    <div class="status" style="margin-top:4px">
+      <span>📅</span>
+      <span id="currentDate"></span>
+    </div>
+    <div class="meta" style="margin-top:12px;text-align:center">
+      LifeOps AI v1.0 · LangGraph · ChromaDB · SQLite
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════ MAIN ═══════ -->
+<main class="main" id="mainContent">
+
+  <!-- ─── Dashboard ─── -->
+  <section class="page active" id="page-dashboard">
+    <div class="page-title"><span class="emoji">📊</span><h1>Dashboard</h1></div>
+    <p class="page-desc">Real-time overview of your schedules, tasks, and documents.</p>
+
+    <div class="metrics-grid" id="metricsGrid">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="dash-two-col">
+      <div>
+        <div class="section-title">🗓️ Upcoming Deadlines</div>
+        <div id="upcomingList" class="task-list"></div>
+      </div>
+      <div>
+        <div class="section-title">📈 Task Distribution</div>
+        <div class="card" id="taskDistribution"></div>
+      </div>
+    </div>
+
+    <div class="section-title">⚡ Recent Agent Activity</div>
+    <div id="activityLog"></div>
+  </section>
+
+  <!-- ─── AI Assistant ─── -->
+  <section class="page" id="page-assistant">
+    <div class="page-title"><span class="emoji">💬</span><h1>AI Assistant</h1></div>
+    <p class="page-desc">Ask questions about your documents, create tasks, check deadlines, generate reports.</p>
+
+    <div class="chat-container">
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-bubble assistant">
+          👋 Hello! I'm your LifeOps AI assistant. Ask me about your documents, tasks, deadlines, or say <strong>"create a task"</strong> to get started.
+        </div>
+      </div>
+      <div class="chat-input-bar">
+        <input class="input" id="chatInput" type="text" placeholder="Type a message…" autocomplete="off">
+        <button class="btn btn-primary" id="chatSend" title="Send">↑</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Documents ─── -->
+  <section class="page" id="page-documents">
+    <div class="page-title"><span class="emoji">📁</span><h1>My Documents</h1></div>
+    <p class="page-desc">Upload, index, and manage your academic documents for AI-powered retrieval.</p>
+
+    <div class="drop-zone" id="dropZone">
+      <div class="icon">📄</div>
+      <p>Drag & drop PDF, text, Word (.docx), or Excel (.xlsx) files here, or <strong>click to browse</strong></p>
+      <input type="file" id="fileInput" accept=".pdf,.txt,.text,.md,.csv,.docx,.xlsx" style="display:none" multiple>
+    </div>
+
+    <div style="margin-bottom:var(--sp-lg);display:flex;gap:var(--sp-sm)">
+      <button class="btn btn-secondary btn-sm" onclick="loadSampleDocs()">📚 Load Sample Documents</button>
+      <button class="btn btn-secondary btn-sm" onclick="loadDocuments()">🔄 Refresh</button>
+    </div>
+
+    <div class="doc-grid" id="docGrid"></div>
+  </section>
+
+  <!-- ─── Tasks ─── -->
+  <section class="page" id="page-tasks">
+    <div class="page-title"><span class="emoji">📋</span><h1>My Tasks</h1></div>
+    <p class="page-desc">Create, manage, and track your academic and personal tasks.</p>
+
+    <div style="display:flex;gap:var(--sp-sm);margin-bottom:var(--sp-lg);flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="openTaskModal()">＋ New Task</button>
+      <button class="btn btn-secondary btn-sm" onclick="loadTasks()">🔄 Refresh</button>
+      <select class="select" style="width:auto;padding:5px 12px;font-size:0.78rem;border-radius:var(--r-2xl)" id="taskFilter" onchange="loadTasks()">
+        <option value="">All Tasks</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+
+    <div class="task-list" id="taskList"></div>
+  </section>
+
+  <!-- ─── Planner ─── -->
+  <section class="page" id="page-planner">
+    <div class="page-title"><span class="emoji">📅</span><h1>Weekly Planner</h1></div>
+    <p class="page-desc">Automatically organized weekly schedule based on your active tasks.</p>
+    <button class="btn btn-secondary btn-sm" onclick="loadPlanner()" style="margin-bottom:var(--sp-lg)">🔄 Refresh Plan</button>
+
+    <div id="plannerOverdue"></div>
+    <div class="planner-grid" id="plannerGrid"></div>
+  </section>
+
+  <!-- ─── Reports ─── -->
+  <section class="page" id="page-reports">
+    <div class="page-title"><span class="emoji">📑</span><h1>Reports</h1></div>
+    <p class="page-desc">Generate and download weekly administration PDF reports.</p>
+
+    <div style="margin-bottom:var(--sp-lg)">
+      <button class="btn btn-primary btn-sm" id="genReportBtn" onclick="generateReport()">📄 Generate New Report</button>
+      <button class="btn btn-secondary btn-sm" onclick="loadReports()" style="margin-left:var(--sp-sm)">🔄 Refresh</button>
+    </div>
+
+    <div class="report-list" id="reportList"></div>
+  </section>
+
+  <!-- ─── Settings ─── -->
+  <section class="page" id="page-settings">
+    <div class="page-title"><span class="emoji">⚙️</span><h1>Settings</h1></div>
+    <p class="page-desc">Configuration and system information.</p>
+
+    <div class="settings-grid">
+      <div class="card">
+        <h3>System Information</h3>
+        <div style="margin-top:var(--sp-md);font-size:0.85rem;color:var(--text-secondary);line-height:2">
+          <div><strong>Application:</strong> LifeOps AI v1.0</div>
+          <div><strong>Backend:</strong> FastAPI + LangGraph</div>
+          <div><strong>Vector Store:</strong> ChromaDB</div>
+          <div><strong>Database:</strong> SQLite</div>
+          <div id="settingsProvider"></div>
+          <div id="settingsStatus"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Appearance</h3>
+        <div class="form-group" style="margin-top:var(--sp-md)">
+          <label class="form-label" for="themeSelect">Color theme</label>
+          <select class="select" id="themeSelect">
+            <option value="academic">Academic navy &amp; gold</option>
+            <option value="ocean">Ocean teal</option>
+            <option value="forest">Forest green</option>
+            <option value="dark">Dark mode</option>
+            <option value="black-white">Black &amp; white</option>
+          </select>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Quick Actions</h3>
+        <div style="margin-top:var(--sp-md);display:flex;flex-direction:column;gap:var(--sp-sm)">
+          <button class="btn btn-secondary btn-sm" onclick="clearChat()">🗑️ Clear Chat History</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadSampleDocs()">📚 Load Sample Documents</button>
+          <button class="btn btn-primary btn-sm" onclick="generateReport()">📄 Generate Report</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════ TASK MODAL ═══════ -->
+<div class="modal-overlay" id="taskModal">
+  <div class="modal">
+    <h3>✨ Create New Task</h3>
+    <form id="taskForm" onsubmit="submitTask(event)">
+      <div class="form-group">
+        <label class="form-label">Title</label>
+        <input class="input" id="tfTitle" required placeholder="e.g. Submit CS Assignment 3">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Due Date</label>
+          <input class="input" id="tfDue" type="date" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <select class="select" id="tfPriority">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+            <option>Urgent</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description (optional)</label>
+        <textarea class="textarea" id="tfDesc" rows="2" placeholder="Additional details…"></textarea>
+      </div>
+      <div style="display:flex;gap:var(--sp-sm);justify-content:flex-end">
+        <button type="button" class="btn btn-secondary" onclick="closeTaskModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════ TOAST CONTAINER ═══════ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════ JAVASCRIPT ═══════ -->
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   LifeOps AI — Client-side Controller
+   ═══════════════════════════════════════════════════════════════════ */
+
+const API = '';  // same origin
+const THEME_STORAGE_KEY = 'lifeops-color-theme';
+const AVAILABLE_THEMES = ['academic', 'ocean', 'forest', 'dark', 'black-white'];
+const themeSelect = document.getElementById('themeSelect');
+const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+const activeTheme = AVAILABLE_THEMES.includes(savedTheme) ? savedTheme : 'academic';
+document.documentElement.dataset.theme = activeTheme;
+themeSelect.value = activeTheme;
+themeSelect.addEventListener('change', () => {
+  document.documentElement.dataset.theme = themeSelect.value;
+  localStorage.setItem(THEME_STORAGE_KEY, themeSelect.value);
+});
+
+// ── Navigation ──
+
+const navItems = document.querySelectorAll('.nav-item');
+const pages = document.querySelectorAll('.page');
+
+function navigateTo(page) {
+  navItems.forEach(n => n.classList.toggle('active', n.dataset.page === page));
+  pages.forEach(p => p.classList.toggle('active', p.id === `page-${page}`));
+
+  // Load data for the page
+  const loaders = {
+    dashboard: loadDashboard,
+    assistant: () => { document.getElementById('chatInput').focus(); },
+    documents: loadDocuments,
+    tasks: loadTasks,
+    planner: loadPlanner,
+    reports: loadReports,
+    settings: loadSettings,
+  };
+  if (loaders[page]) loaders[page]();
+}
+
+navItems.forEach(item => {
+  item.addEventListener('click', () => navigateTo(item.dataset.page));
+});
+
+// ── Toasts ──
+
+function toast(msg, type = 'success') {
+  const el = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.textContent = msg;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+// ── API helpers ──
+
+async function api(url, opts = {}) {
+  try {
+    const res = await fetch(API + url, {
+      headers: { 'Content-Type': 'application/json', ...opts.headers },
+      ...opts,
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `HTTP ${res.status}`);
+    }
+    return await res.json();
+  } catch (e) {
+    toast(e.message, 'error');
+    throw e;
+  }
+}
+
+// ── Simple Markdown → HTML ──
+
+function md(text) {
+  if (!text) return '';
+  // 1. Escape HTML
+  let s = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // 2. Code blocks ```...```
+  s = s.replace(/```([\s\S]*?)```/g, (m, code) => {
+    return '<pre><code>' + code.trim() + '</code></pre>';
+  });
+
+  // 3. Headings
+  s = s.replace(/^### (.*$)/gm, '<h4 style="margin:10px 0 4px;font-size:0.95rem;font-weight:700;">$1</h4>');
+  s = s.replace(/^## (.*$)/gm, '<h3 style="margin:12px 0 6px;font-size:1.05rem;font-weight:800;">$1</h3>');
+
+  // 4. Horizontal rules
+  s = s.replace(/^---$/gm, '<hr style="margin:12px 0;border:none;border-top:1px solid var(--border,#e2e8f0)">');
+
+  // 5. Bold & Italic & Inline Code
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+  // 6. Lists
+  s = s.replace(/^\s*[-*•]\s+(.+)$/gm, '<li>$1</li>');
+  s = s.replace(/^\s*\d+\.\s+(.+)$/gm, '<li>$1</li>');
+  s = s.replace(/((?:<li>.+?<\/li>\n?)+)/g, '<ul style="margin:6px 0;padding-left:18px;">$1</ul>');
+
+  // 7. Paragraphs & Linebreaks (preserve pre blocks)
+  let parts = s.split(/(<pre>[\s\S]*?<\/pre>)/);
+  for (let i = 0; i < parts.length; i += 2) {
+    parts[i] = parts[i].replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>');
+  }
+  return parts.join('');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════════════════════
+
+async function loadDashboard() {
+  try {
+    const d = await api('/api/dashboard');
+
+    const metricDefs = [
+      { label: 'Documents', value: d.total_documents, sub: `${d.indexed_documents} Indexed`, color: 'var(--indigo)' },
+      { label: 'Total Tasks', value: d.total_tasks, sub: 'All Recorded', color: 'var(--accent)' },
+      { label: 'Pending', value: d.pending_tasks, sub: 'Awaiting Action', color: 'var(--orange)' },
+      { label: 'In Progress', value: d.in_progress_tasks, sub: 'Underway', color: 'var(--blue)' },
+      { label: 'Completed', value: d.completed_tasks, sub: 'Done', color: 'var(--green)' },
+      { label: 'Overdue', value: d.overdue_tasks, sub: 'Needs Attention', color: d.overdue_tasks > 0 ? 'var(--red)' : 'var(--text-tertiary)' },
+    ];
+
+    document.getElementById('metricsGrid').innerHTML = metricDefs.map(m => `
+      <div class="metric-card">
+        <div class="metric-label">${m.label}</div>
+        <div class="metric-value" style="color:${m.color}">${m.value}</div>
+        <div class="metric-sub">${m.sub}</div>
+      </div>
+    `).join('');
+
+    // Upcoming deadlines
+    const upcoming = d.upcoming_deadlines || [];
+    const ul = document.getElementById('upcomingList');
+    if (!upcoming.length) {
+      ul.innerHTML = '<div class="empty-state"><div class="emoji">🎉</div><p>No upcoming deadlines. You\'re all caught up!</p></div>';
+    } else {
+      ul.innerHTML = upcoming.map(t => {
+        const overdue = t.due_date < new Date().toISOString().slice(0,10);
+        return `<div class="task-item">
+          <div class="task-info">
+            <div class="task-title">${esc(t.title)}</div>
+            <div class="task-meta">
+              <span class="badge ${overdue ? 'badge-overdue' : 'badge-pending'}">${overdue ? 'OVERDUE' : t.due_date}</span>
+              <span class="badge badge-${t.priority.toLowerCase()}">${t.priority}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // Overdue is a subset of unfinished tasks, so only statuses share the total.
+    const statuses = [
+      { label: 'Pending', count: d.pending_tasks, key: 'pending' },
+      { label: 'In progress', count: d.in_progress_tasks, key: 'progress' },
+      { label: 'Completed', count: d.completed_tasks, key: 'complete' },
+    ];
+    const statusTotal = statuses.reduce((sum, status) => sum + status.count, 0);
+    const overdue = d.overdue_tasks || 0;
+    document.getElementById('taskDistribution').innerHTML = statusTotal === 0
+      ? '<div class="empty-state"><p>No tasks yet. Use the AI Assistant or Tasks page to add tasks.</p></div>'
+      : `
+        <div class="distribution-summary">
+          <div class="distribution-heading">
+            <span><strong class="distribution-total">${statusTotal}</strong> tasks tracked</span>
+            <span>By status</span>
+          </div>
+          <div class="distribution-rows">
+            ${statuses.map(s => `
+              <div class="distribution-row">
+                <div class="distribution-row-heading">
+                  <span class="distribution-label"><span class="distribution-dot ${s.key}"></span>${s.label}</span>
+                  <span class="distribution-row-value"><strong>${s.count}</strong><span>${Math.round(s.count / statusTotal * 100)}%</span></span>
+                </div>
+                <div class="distribution-track" role="img" aria-label="${s.label}: ${s.count} tasks, ${Math.round(s.count / statusTotal * 100)}%">
+                  <div class="distribution-segment ${s.key}" style="width:${(s.count / statusTotal * 100).toFixed(2)}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="distribution-overdue ${overdue ? 'active' : ''}">
+            ${overdue ? `⚠ ${overdue} overdue ${overdue === 1 ? 'task needs' : 'tasks need'} attention` : '✓ No overdue tasks'}
+          </div>
+        </div>
+      `;
+
+    // Activity log
+    const logs = d.recent_activity || [];
+    const al = document.getElementById('activityLog');
+    if (!logs.length) {
+      al.innerHTML = '<p style="font-size:0.85rem;color:var(--text-tertiary)">No AI tool invocations recorded yet.</p>';
+    } else {
+      al.innerHTML = logs.map(l => {
+        const time = l.created_at ? l.created_at.slice(0,19).replace('T',' ') : 'Just now';
+        const icon = l.status === 'Success' ? '✅' : '❌';
+        return `<div class="task-item" style="padding:10px 14px">
+          <div class="task-info">
+            <div class="task-title" style="font-size:0.82rem">${icon} ${esc(l.tool_name)}</div>
+            <div class="task-meta">${esc((l.input_summary||'').slice(0,65))}</div>
+          </div>
+          <span style="font-size:0.72rem;color:var(--text-tertiary);white-space:nowrap">${time}</span>
+        </div>`;
+      }).join('');
+    }
+
+  } catch (e) {
+    document.getElementById('metricsGrid').innerHTML = '<p style="color:var(--red)">Failed to load dashboard.</p>';
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// CHAT
+// ══════════════════════════════════════════════════════════════════
+
+const chatMessages = document.getElementById('chatMessages');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+
+chatInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+});
+chatSend.addEventListener('click', sendChat);
+
+async function sendChat() {
+  const msg = chatInput.value.trim();
+  if (!msg) return;
+
+  // Add user bubble
+  chatMessages.insertAdjacentHTML('beforeend',
+    `<div class="chat-bubble user">${esc(msg)}</div>`
+  );
+  chatInput.value = '';
+  chatInput.focus();
+  scrollChat();
+
+  // Show typing
+  const typing = document.createElement('div');
+  typing.className = 'chat-typing';
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  chatMessages.appendChild(typing);
+  scrollChat();
+
+  chatSend.disabled = true;
+
+  try {
+    const data = await api('/api/chat', {
+      method: 'POST',
+      body: JSON.stringify({ message: msg, session_id: 'default_session' }),
+    });
+
+    typing.remove();
+
+    let stepsHtml = '';
+    if (data.steps && data.steps.length) {
+      stepsHtml = `<div class="steps">${data.steps.map(s => `<span class="step-pill">⚡ ${esc(s)}</span>`).join('')}</div>`;
+    }
+
+    chatMessages.insertAdjacentHTML('beforeend',
+      `<div class="chat-bubble assistant">${md(data.answer || '')}${stepsHtml}</div>`
+    );
+  } catch (e) {
+    typing.remove();
+    chatMessages.insertAdjacentHTML('beforeend',
+      `<div class="chat-bubble assistant" style="color:var(--red)">Something went wrong. Please try again.</div>`
+    );
+  }
+
+  chatSend.disabled = false;
+  scrollChat();
+}
+
+function scrollChat() {
+  setTimeout(() => chatMessages.scrollTop = chatMessages.scrollHeight, 50);
+}
+
+async function clearChat() {
+  try {
+    await api('/api/chat/history', { method: 'DELETE' });
+    chatMessages.innerHTML = `<div class="chat-bubble assistant">👋 Chat history cleared. How can I help you?</div>`;
+    toast('Chat history cleared');
+  } catch (e) {}
+}
+
+// ══════════════════════════════════════════════════════════════════
+// DOCUMENTS
+// ══════════════════════════════════════════════════════════════════
+
+async function loadDocuments() {
+  const grid = document.getElementById('docGrid');
+  try {
+    const docs = await api('/api/documents');
+    if (!docs.length) {
+      grid.innerHTML = '<div class="empty-state"><div class="emoji">📂</div><p>No documents uploaded yet. Drag a file above or load sample documents.</p></div>';
+      return;
+    }
+    grid.innerHTML = docs.map(d => `
+      <div class="doc-card">
+        <div class="doc-icon">📄</div>
+        <div class="doc-name">${esc(d.filename)}</div>
+        <div class="doc-info">
+          ${d.page_count} pages · ${d.chunk_count} chunks
+          <span class="badge badge-indexed" style="margin-left:6px">${d.processing_status}</span>
+        </div>
+        <div class="doc-info">Uploaded: ${d.uploaded_at ? d.uploaded_at.slice(0,10) : '—'}</div>
+        <button class="btn btn-danger btn-xs" onclick="deleteDoc('${d.id}')">Delete</button>
+      </div>
+    `).join('');
+  } catch (e) {
+    grid.innerHTML = '<p style="color:var(--red)">Failed to load documents.</p>';
+  }
+}
+
+async function deleteDoc(id) {
+  if (!confirm('Delete this document and its indexed data?')) return;
+  try {
+    await api(`/api/documents/${id}`, { method: 'DELETE' });
+    toast('Document deleted');
+    loadDocuments();
+  } catch (e) {}
+}
+
+async function loadSampleDocs() {
+  toast('Loading sample documents…', 'info');
+  try {
+    const res = await api('/api/documents/load-samples', { method: 'POST' });
+    toast(`Loaded ${res.documents.length} sample documents`);
+    loadDocuments();
+  } catch (e) {}
+}
+
+// File upload via drag-drop / click
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  uploadFiles(e.dataTransfer.files);
+});
+fileInput.addEventListener('change', () => { uploadFiles(fileInput.files); fileInput.value = ''; });
+
+async function uploadFiles(files) {
+  for (const file of files) {
+    const form = new FormData();
+    form.append('file', file);
+    try {
+      const res = await fetch(API + '/api/documents/upload', { method: 'POST', body: form });
+      const data = await res.json();
+      if (data.duplicate) {
+        toast(`"${file.name}" already uploaded`, 'info');
+      } else if (data.success) {
+        toast(`"${file.name}" uploaded & indexed (${data.chunks_indexed} chunks)`);
+      } else {
+        toast(data.detail || 'Upload failed', 'error');
+      }
+    } catch (e) {
+      toast(`Failed to upload "${file.name}"`, 'error');
+    }
+  }
+  loadDocuments();
+}
+
+// ══════════════════════════════════════════════════════════════════
+// TASKS
+// ══════════════════════════════════════════════════════════════════
+
+async function loadTasks() {
+  const list = document.getElementById('taskList');
+  const filter = document.getElementById('taskFilter').value;
+  const qs = filter ? `?status=${encodeURIComponent(filter)}` : '';
+  try {
+    const tasks = await api(`/api/tasks${qs}`);
+    if (!tasks.length) {
+      list.innerHTML = '<div class="empty-state"><div class="emoji">✨</div><p>No tasks found. Create one to get started!</p></div>';
+      return;
+    }
+    list.innerHTML = tasks.map(t => {
+      const statusBadge = t.status === 'Completed' ? 'badge-complete'
+        : t.is_overdue ? 'badge-overdue'
+        : t.status === 'In Progress' ? 'badge-progress'
+        : 'badge-pending';
+      const priClass = `badge-${t.priority.toLowerCase()}`;
+      return `<div class="task-item">
+        <div class="task-info">
+          <div class="task-title">#${t.id} ${esc(t.title)}</div>
+          <div class="task-meta">
+            <span class="badge ${statusBadge}">${t.is_overdue && t.status !== 'Completed' ? 'OVERDUE' : t.status}</span>
+            <span class="badge ${priClass}">${t.priority}</span>
+            <span>Due: ${t.due_date}</span>
+            <span style="color:var(--text-tertiary)">${esc(t.human_status || '')}</span>
+          </div>
+        </div>
+        <div class="task-actions">
+          ${t.status !== 'Completed' ? `
+            ${t.status === 'Pending' ? `<button class="btn btn-secondary btn-xs" onclick="changeStatus(${t.id},'In Progress')">▶ Start</button>` : ''}
+            <button class="btn btn-primary btn-xs" onclick="changeStatus(${t.id},'Completed')">✓ Done</button>
+          ` : ''}
+          <button class="btn btn-danger btn-xs" onclick="deleteTask(${t.id})">✕</button>
+        </div>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    list.innerHTML = '<p style="color:var(--red)">Failed to load tasks.</p>';
+  }
+}
+
+async function changeStatus(id, status) {
+  try {
+    await api(`/api/tasks/${id}/status?new_status=${encodeURIComponent(status)}`, { method: 'PATCH' });
+    toast(`Task #${id} → ${status}`);
+    loadTasks();
+  } catch (e) {}
+}
+
+async function deleteTask(id) {
+  if (!confirm('Delete this task?')) return;
+  try {
+    await api(`/api/tasks/${id}`, { method: 'DELETE' });
+    toast('Task deleted');
+    loadTasks();
+  } catch (e) {}
+}
+
+function openTaskModal() {
+  document.getElementById('taskModal').classList.add('visible');
+  document.getElementById('tfTitle').focus();
+}
+function closeTaskModal() {
+  document.getElementById('taskModal').classList.remove('visible');
+  document.getElementById('taskForm').reset();
+}
+
+async function submitTask(e) {
+  e.preventDefault();
+  const body = {
+    title: document.getElementById('tfTitle').value,
+    due_date: document.getElementById('tfDue').value,
+    priority: document.getElementById('tfPriority').value,
+    description: document.getElementById('tfDesc').value,
+  };
+  try {
+    await api('/api/tasks', { method: 'POST', body: JSON.stringify(body) });
+    toast('Task created!');
+    closeTaskModal();
+    loadTasks();
+  } catch (e) {}
+}
+
+// Close modal on overlay click
+document.getElementById('taskModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeTaskModal();
+});
+
+// ══════════════════════════════════════════════════════════════════
+// PLANNER
+// ══════════════════════════════════════════════════════════════════
+
+async function loadPlanner() {
+  const grid = document.getElementById('plannerGrid');
+  const overdueDiv = document.getElementById('plannerOverdue');
+  try {
+    const plan = await api('/api/planner');
+
+    // Overdue banner
+    if (plan.overdue_count > 0) {
+      overdueDiv.innerHTML = `
+        <div class="overdue-banner">
+          ⚠️ <strong>${plan.overdue_count} overdue task(s)</strong> need immediate attention
+        </div>
+        <div class="task-list" style="margin-bottom:var(--sp-lg)">
+          ${plan.overdue_tasks.map(t => `
+            <div class="task-item">
+              <div class="task-info">
+                <div class="task-title">#${t.id} ${esc(t.title)}</div>
+                <div class="task-meta">
+                  <span class="badge badge-overdue">${t.human_status}</span>
+                  <span>Due: ${t.due_date}</span>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      overdueDiv.innerHTML = '';
+    }
+
+    // Schedule grid
+    const schedule = plan.schedule || {};
+    const entries = Object.entries(schedule);
+    if (!entries.length || plan.total_pending_tasks === 0) {
+      grid.innerHTML = '<div class="empty-state"><div class="emoji">🎉</div><p>No pending tasks to plan. Enjoy your free time!</p></div>';
+      return;
+    }
+    grid.innerHTML = entries.map(([day, tasks]) => `
+      <div class="day-card">
+        <div class="day-label">${esc(day)}</div>
+        ${tasks.length ? tasks.map(t => `
+          <div class="day-task">
+            <strong>#${t.id}</strong> ${esc(t.title)}
+            <span class="badge badge-${t.priority.toLowerCase()}" style="margin-left:4px;font-size:0.68rem">${t.priority}</span>
+          </div>
+        `).join('') : '<div class="day-empty">No tasks scheduled</div>'}
+      </div>
+    `).join('');
+  } catch (e) {
+    grid.innerHTML = '<p style="color:var(--red)">Failed to load planner.</p>';
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// REPORTS
+// ══════════════════════════════════════════════════════════════════
+
+async function loadReports() {
+  const list = document.getElementById('reportList');
+  try {
+    const reports = await api('/api/reports');
+    if (!reports.length) {
+      list.innerHTML = '<div class="empty-state"><div class="emoji">📄</div><p>No reports generated yet. Click the button above to create one.</p></div>';
+      return;
+    }
+    list.innerHTML = reports.map(r => `
+      <div class="report-item">
+        <div>
+          <div class="report-name">📄 ${esc(r.filename)}</div>
+          <div class="report-info">${r.size_kb} KB · ${r.created ? r.created.slice(0,16).replace('T',' ') : ''}</div>
+        </div>
+        <a href="${r.url}" target="_blank" class="btn btn-primary btn-sm">↓ Download</a>
+      </div>
+    `).join('');
+  } catch (e) {
+    list.innerHTML = '<p style="color:var(--red)">Failed to load reports.</p>';
+  }
+}
+
+async function generateReport() {
+  const btn = document.getElementById('genReportBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Generating…';
+  try {
+    const res = await api('/api/reports/generate', { method: 'POST' });
+    toast(`Report generated: ${res.filename}`);
+    loadReports();
+  } catch (e) {
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '📄 Generate New Report';
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// SETTINGS
+// ══════════════════════════════════════════════════════════════════
+
+async function loadSettings() {
+  try {
+    const h = await api('/api/health');
+    document.getElementById('settingsProvider').innerHTML = `<strong>AI Provider:</strong> ${h.provider}`;
+    document.getElementById('settingsStatus').innerHTML = `<strong>API Status:</strong> ${h.configured ? '🟢 Active' : '🟡 Offline / Demo'}`;
+  } catch (e) {}
+}
+
+// ══════════════════════════════════════════════════════════════════
+// BOOT
+// ══════════════════════════════════════════════════════════════════
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+async function boot() {
+  // Date
+  const now = new Date();
+  document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+
+  // Health check
+  try {
+    const h = await api('/api/health');
+    const dot = document.getElementById('statusDot');
+    const txt = document.getElementById('statusText');
+    if (h.configured) {
+      dot.className = 'status-dot online';
+      txt.textContent = `${h.provider} — Active`;
+    } else {
+      dot.className = 'status-dot offline';
+      txt.textContent = 'Offline / Demo Mode';
+    }
+  } catch (e) {
+    document.getElementById('statusDot').className = 'status-dot offline';
+    document.getElementById('statusText').textContent = 'Disconnected';
+  }
+
+  // Load dashboard
+  loadDashboard();
+}
+
+boot();
+</script>
+
+</body>
+</html>

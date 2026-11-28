@@ -1,0 +1,78 @@
+{
+  "evaluation_date": "2026-11-14",
+  "total_test_cases": 7,
+  "metrics": {
+    "retrieval_recall_at_5": "100.0%",
+    "grounding_faithfulness": "100.0%",
+    "tool_selection_accuracy": "100.0%",
+    "workflow_success_rate": "100.0%",
+    "error_handling_rate": "100.0%"
+  },
+  "details": [
+    {
+      "id": "q1_rag_exam",
+      "type": "rag",
+      "question": "When is the CS401 Advanced Generative AI examination?",
+      "steps": [
+        "Searching documents..."
+      ],
+      "answer_preview": "Based on your uploaded documents, here is the verified information:\n\n- **[From Examination_Timetable.pdf, Page 1]**:\n  A"
+    },
+    {
+      "id": "q2_rag_fees",
+      "type": "rag",
+      "question": "What is the total semester fee and payment deadline mentioned in the circular?",
+      "steps": [
+        "Searching documents..."
+      ],
+      "answer_preview": "Based on your uploaded documents, here is the verified information:\n\n- **[From College_Fee_Circular.pdf, Page 1]**:\n  AP"
+    },
+    {
+      "id": "q3_rag_internship",
+      "type": "rag",
+      "question": "What is the CGPA eligibility criteria for the research internship?",
+      "steps": [
+        "Searching documents..."
+      ],
+      "answer_preview": "Based on your uploaded documents, here is the verified information:\n\n- **[From Assignment_and_Internship_Notice.pdf, Pag"
+    },
+    {
+      "id": "q4_faithfulness_unanswerable",
+      "type": "faithfulness",
+      "question": "Who is the principal of the college?",
+      "steps": [
+        "Searching documents..."
+      ],
+      "answer_preview": "I could not find this information in your uploaded documents."
+    },
+    {
+      "id": "q5_tool_task_creation",
+      "type": "tool_calling",
+      "question": "Create a task for my assignment due on 20 November 2026 and tell me how many days remain",
+      "steps": [
+        "Creating task...",
+        "Calculating deadline..."
+      ],
+      "answer_preview": "\u2705 **Task Created Successfully**\n\n- **Task ID**: #1\n- **Title**: A task for my assignment\n- **Due Date**: 2026-11-20\n- **"
+    },
+    {
+      "id": "q6_tool_weekly_plan",
+      "type": "tool_calling",
+      "question": "Prepare my weekly plan",
+      "steps": [
+        "Retrieving database tasks...",
+        "Generating weekly schedule..."
+      ],
+      "answer_preview": "\ud83d\udcc5 **Weekly Administration Plan** (Current Date: 2026-11-14)\n\n- **Active Pending Tasks**: 1\n- **Overdue Alerts**: 0\n\n\ud83d\uddd3\ufe0f *"
+    },
+    {
+      "id": "q7_tool_report",
+      "type": "tool_calling",
+      "question": "Generate a report of my completed work",
+      "steps": [
+        "Generating PDF report..."
+      ],
+      "answer_preview": "\ud83d\udcc4 **Weekly Administration Report Generated**\n\nYour comprehensive PDF report has been compiled:\n- **Filename**: `LifeOps_"
+    }
+  ]
+}

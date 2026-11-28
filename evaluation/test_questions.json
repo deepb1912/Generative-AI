@@ -1,0 +1,55 @@
+[
+  {
+    "id": "q1_rag_exam",
+    "type": "rag",
+    "question": "When is the CS401 Advanced Generative AI examination?",
+    "expected_answer_keywords": ["18 December 2026", "Hall B"],
+    "expected_source": "Examination_Timetable.pdf",
+    "expected_tool": "tool_search_documents"
+  },
+  {
+    "id": "q2_rag_fees",
+    "type": "rag",
+    "question": "What is the total semester fee and payment deadline mentioned in the circular?",
+    "expected_answer_keywords": ["3,700", "30 November 2026"],
+    "expected_source": "College_Fee_Circular.pdf",
+    "expected_tool": "tool_search_documents"
+  },
+  {
+    "id": "q3_rag_internship",
+    "type": "rag",
+    "question": "What is the CGPA eligibility criteria for the research internship?",
+    "expected_answer_keywords": ["7.5", "CGPA"],
+    "expected_source": "Assignment_and_Internship_Notice.pdf",
+    "expected_tool": "tool_search_documents"
+  },
+  {
+    "id": "q4_faithfulness_unanswerable",
+    "type": "faithfulness",
+    "question": "Who is the principal of the college?",
+    "expected_answer_keywords": ["could not find", "uploaded documents"],
+    "expected_source": null,
+    "expected_tool": "tool_search_documents"
+  },
+  {
+    "id": "q5_tool_task_creation",
+    "type": "tool_calling",
+    "question": "Create a task for my assignment due on 20 November 2026 and tell me how many days remain",
+    "expected_answer_keywords": ["Task Created", "2026-11-20"],
+    "expected_tools": ["tool_create_task", "tool_calculate_days_remaining"]
+  },
+  {
+    "id": "q6_tool_weekly_plan",
+    "type": "tool_calling",
+    "question": "Prepare my weekly plan",
+    "expected_answer_keywords": ["Weekly", "Schedule"],
+    "expected_tools": ["tool_generate_weekly_plan"]
+  },
+  {
+    "id": "q7_tool_report",
+    "type": "tool_calling",
+    "question": "Generate a report of my completed work",
+    "expected_answer_keywords": ["Report", "PDF"],
+    "expected_tools": ["tool_generate_weekly_report"]
+  }
+]
